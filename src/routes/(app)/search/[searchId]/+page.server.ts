@@ -3,8 +3,9 @@ import { getDetails } from '#lib/server/tmdb.ts';
 import { compare } from '#lib/server/comparison.ts';
 import { redirect } from '@sveltejs/kit';
 import { parseSearchId } from '#lib/utils.ts';
+import type { PageServerLoad } from './$types';
 
-export const load = async ({ params }) => {
+export const load: PageServerLoad = async ({ params }) => {
 	const comparison = parseSearchId(params.searchId);
 
 	if (comparison.first !== null && comparison.second !== null) {
