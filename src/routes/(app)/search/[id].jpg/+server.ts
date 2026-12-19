@@ -1,9 +1,10 @@
 import { error, redirect } from '@sveltejs/kit';
+import type { RequestHandler } from './$types';
 import { renderComparison } from '#lib/server/image/pool.ts';
 
 const CACHE_CONTROL = 'public, max-age=2592000, stale-while-revalidate=604800';
 
-export async function GET({ params, locals }) {
+export const GET: RequestHandler = async ({ params, locals }) => {
 	const id = params.id;
 
 	if (!id.includes('__')) {
@@ -30,4 +31,4 @@ export async function GET({ params, locals }) {
 
 		throw redirect(307, '/img/screencred_social.png');
 	}
-}
+};

@@ -1,4 +1,5 @@
 import { getPopularMovies, getPopularPeople, getPopularTvShows } from '#lib/server/tmdb.ts';
+import type { RequestHandler } from './$types';
 
 const CACHE_TTL = 5 * 60 * 1000;
 
@@ -32,7 +33,7 @@ async function getPopularCached() {
 	return cache;
 }
 
-export const GET = async ({ setHeaders }) => {
+export const GET: RequestHandler = async ({ setHeaders }) => {
 	const data = await getPopularCached();
 	setHeaders({
 		'cache-control': 'public, max-age=300, s-maxage=3600'
